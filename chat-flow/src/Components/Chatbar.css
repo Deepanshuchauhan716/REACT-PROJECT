@@ -94,3 +94,22 @@
 .chat-input-area button:hover {
   background-color: #008f6f;
 }
+
+.welcome-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #f0f2f5;
+}
+
+.welcome-content h1 {
+  font-size: 32px;
+  color: #111b21;
+  margin-bottom: 10px;
+}
+
+.welcome-content p {
+  font-size: 16px;
+  color: #667781;
+}

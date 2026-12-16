@@ -4,9 +4,10 @@ import UserProfile from "../assets/UserProfile.jpg";
 import { useState } from "react";
 
 
-function Sidebar({users,addUser}) {
+function Sidebar({users,addUser,setSelectedUser,selectedUser }) {
   const [showform, setShowform] = useState(false);
   const [name,setName] = useState("");
+  const [search,searchName] = useState("");
 
 
   const handleSave = () => {
@@ -14,6 +15,10 @@ function Sidebar({users,addUser}) {
     setName("");
     setShowform(false);
   };
+
+  const filterName = users.filter((user)=>{
+    return user.name.toLowerCase().includes(search.toLowerCase())
+  });
 
   return (
     <div className="sidebar">
@@ -31,15 +36,17 @@ function Sidebar({users,addUser}) {
 
       {/* imput section */}
       <div className="search-box">
-        <input type="text" placeholder="Search contacts..." />
+        <input type="text" placeholder="Search contacts..." onChange={(e)=> searchName(e.target.value)}/>
       </div>
 
       <div className="contact-list">
-        {users.length === 0 ? (
+        {filterName.length === 0 ? (
+          <div className="no-contact">
           <p className="contact-placeholder">No contact here..</p>
+          </div>
         ) : (
-          users.map((user)=>(
-            <div key={user.id} className="contact-item">
+          filterName.map((user)=>(
+            <div key={user.id} className="contact-item" onClick={()=>setSelectedUser(user)}>
               <div className="user-profile">
                 <img src= {UserProfile} alt="Display picture"/>
               </div>

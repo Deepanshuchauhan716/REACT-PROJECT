@@ -70,6 +70,13 @@
   color: gray;
 }
 
+.no-contact{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
 .modal-overlay {
   position: fixed;
   top: 0;
